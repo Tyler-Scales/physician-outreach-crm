@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/v2/column-formatting.schema.json",
+  "elmType": "div",
+  "style": { "color": "#0e5a54", "font-weight": "600" },
+  "children": [
+    {
+      "elmType": "span",
+      "attributes": {
+        "iconName": "=if(@currentField == 'Visit', 'POI', if(@currentField == 'Call', 'Phone', if(@currentField == 'Email', 'Mail', if(@currentField == 'Lunch', 'EatDrink', 'Calendar'))))"
+      },
+      "style": { "padding-right": "8px" }
+    },
+    { "elmType": "span", "txtContent": "@currentField" }
+  ]
+}
