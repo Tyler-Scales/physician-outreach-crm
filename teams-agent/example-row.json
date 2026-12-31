@@ -1,0 +1,10 @@
+{
+  "Title": "Visit 2026-01-14",
+  "PhysicianKey": "1234567890",
+  "ActivityDate": "2026-01-14",
+  "ActivityType": "Visit",
+  "Notes": "Discussed referral turnaround for imaging.",
+  "NextStep": "Send the updated imaging schedule",
+  "NextStepDate": "2026-01-21",
+  "LoggedBy": "Sample Liaison"
+}
