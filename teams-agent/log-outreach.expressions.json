@@ -1,0 +1,15 @@
+{
+  "inputsInOrder": ["PhysicianKey", "ActivityType", "ActivityDate", "Notes", "NextStep", "NextStepDate", "LoggedBy"],
+  "physicianFilterQuery": "concat('PhysicianKey eq ''', replace(triggerBody()?['text'], '''', ''''''), '''')",
+  "isValid": "and(equals(length(body('Get_items')?['value']), 1), contains(createArray('Visit','Call','Email','Lunch','Event'), triggerBody()?['text_1']), equals(formatDateTime(triggerBody()?['text_2'], 'yyyy-MM-dd'), triggerBody()?['text_2']), lessOrEquals(ticks(triggerBody()?['text_2']), ticks(convertFromUtc(utcNow(), 'Eastern Standard Time', 'yyyy-MM-dd'))), not(and(empty(trim(coalesce(triggerBody()?['text_3'], ''))), empty(trim(coalesce(triggerBody()?['text_4'], ''))))), or(empty(triggerBody()?['text_5']), equals(formatDateTime(if(empty(triggerBody()?['text_5']), '2000-01-01', triggerBody()?['text_5']), 'yyyy-MM-dd'), triggerBody()?['text_5'])))",
+  "createItem": {
+    "Title": "concat(triggerBody()?['text_1'], ' ', triggerBody()?['text_2'])",
+    "PhysicianKey": "triggerBody()?['text']",
+    "ActivityDate": "triggerBody()?['text_2']",
+    "ActivityType": "triggerBody()?['text_1']",
+    "Notes": "trim(coalesce(triggerBody()?['text_3'], ''))",
+    "NextStep": "trim(coalesce(triggerBody()?['text_4'], ''))",
+    "NextStepDate": "if(empty(trim(coalesce(triggerBody()?['text_4'], ''))), '', coalesce(triggerBody()?['text_5'], ''))",
+    "LoggedBy": "triggerBody()?['text_6']"
+  }
+}

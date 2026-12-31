@@ -57,23 +57,15 @@ Description: *Saves one confirmed outreach activity. Use only after the user has
 Inputs: `PhysicianKey`, `ActivityType`, `ActivityDate`, `Notes`, `NextStep`, `NextStepDate`, `LoggedBy`.
 Make `Notes`, `NextStep` and `NextStepDate` optional, or let the agent send blank text.
 
-1. SharePoint **Get items** on Outreach Physicians, with the same `PhysicianKey` filter as above, Top Count 1.
-2. **Condition**, all of these true. The flow checks the values itself, so a mistake by the agent is not saved:
-   - `length(body('Get_items')?['value'])` is equal to `1`
-   - `contains(createArray('Visit','Call','Email','Lunch','Event'), <ActivityType>)` is equal to `true`
-   - `equals(formatDateTime(<ActivityDate>,'yyyy-MM-dd'), <ActivityDate>)` is equal to `true`
-   - `lessOrEquals(ticks(<ActivityDate>), ticks(convertFromUtc(utcNow(),'Eastern Standard Time','yyyy-MM-dd')))` is equal to `true` (use the hospital's time zone)
-   - `not(and(empty(trim(coalesce(<Notes>,''))), empty(trim(coalesce(<NextStep>,'')))))` is equal to `true`
-   - `or(empty(<NextStepDate>), equals(formatDateTime(if(empty(<NextStepDate>),'2000-01-01',<NextStepDate>),'yyyy-MM-dd'), <NextStepDate>))` is equal to `true`
-3. **If yes:** SharePoint **Create item** in Outreach Activities, then Respond with `Result` = `Saved`.
+The formulas are in `log-outreach.expressions.json`. They refer to the inputs as `text`, `text_1`
+to `text_6`, so add the inputs in the order above.
 
-   | Column | Value |
-   |---|---|
-   | Title | `concat(<ActivityType>, ' ', <ActivityDate>)` |
-   | PhysicianKey, ActivityDate, ActivityType, Notes, NextStep, LoggedBy | the matching input |
-   | NextStepDate | `if(empty(<NextStep>), '', <NextStepDate>)` |
-
-   `example-row.json` shows a finished row.
+1. SharePoint **Get items** on Outreach Physicians. Filter Query: the `physicianFilterQuery` formula. Top Count 1. Keep the step name **Get items**.
+2. **Condition**: the `isValid` formula is equal to the formula `true`. It checks the physician, the
+   type (`createArray('Visit','Call','Email','Lunch','Event')`), the dates and that there is a note or
+   next step, so a mistake by the agent is not saved. It uses US Eastern time: change it if needed.
+3. **If yes:** SharePoint **Create item** in Outreach Activities, with one `createItem` formula per
+   column, then Respond with `Result` = `Saved`. `example-row.json` shows a finished row.
 4. **If no:** Respond with `Result` = `Not saved: check the physician, type, dates and notes.`
 
 A badly formed date makes the flow fail instead. Nothing is saved, and the agent says so.
