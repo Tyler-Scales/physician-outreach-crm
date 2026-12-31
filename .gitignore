@@ -1,0 +1,11 @@
+node_modules
+dist
+*.log
+.DS_Store
+
+# --- upstream-only: tenant-specific files (scripts/prepare-tenant.mjs removes this block) ---
+# These hold one tenant's app ID, environment and connections. They must never
+# be committed to the public repository, and must be committed in a tenant's own copy.
+ms.config.json
+generated/
+src/generated/

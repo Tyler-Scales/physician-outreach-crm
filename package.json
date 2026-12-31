@@ -1,0 +1,26 @@
+{
+  "name": "physician-outreach-crm",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Referral-based physician outreach tracker for rural hospitals. Runs on Microsoft Copilot Managed Runtime with SharePoint lists.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite --port 3000 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "wire": "node scripts/wire-bindings.mjs"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.3",
+    "vitest": "^2.1.8"
+  }
+}

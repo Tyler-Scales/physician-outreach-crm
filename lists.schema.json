@@ -1,0 +1,45 @@
+{
+  "description": "SharePoint lists used by Physician Outreach. Internal column names must match exactly. Every column is plain text or a number so the connector returns simple values. Do not add patient information to any list.",
+  "lists": [
+    {
+      "role": "physicians",
+      "title": "Outreach Physicians",
+      "titleColumnHolds": "Physician name",
+      "columns": [
+        { "name": "PhysicianKey", "type": "Text", "indexed": true },
+        { "name": "NPI", "type": "Text" },
+        { "name": "Specialty", "type": "Text" },
+        { "name": "Practice", "type": "Text" },
+        { "name": "City", "type": "Text" },
+        { "name": "Phone", "type": "Text" },
+        { "name": "Email", "type": "Text" },
+        { "name": "Status", "type": "Text" },
+        { "name": "Owner", "type": "Text" }
+      ]
+    },
+    {
+      "role": "referrals",
+      "title": "Outreach Referrals",
+      "titleColumnHolds": "PhysicianKey|Month, for example 1234567890|2026-11",
+      "columns": [
+        { "name": "PhysicianKey", "type": "Text", "indexed": true },
+        { "name": "Month", "type": "Text", "indexed": true },
+        { "name": "ReferralCount", "type": "Number" }
+      ]
+    },
+    {
+      "role": "activities",
+      "title": "Outreach Activities",
+      "titleColumnHolds": "Activity type and date",
+      "columns": [
+        { "name": "PhysicianKey", "type": "Text", "indexed": true },
+        { "name": "ActivityDate", "type": "Text" },
+        { "name": "ActivityType", "type": "Text" },
+        { "name": "Notes", "type": "Note" },
+        { "name": "NextStep", "type": "Text" },
+        { "name": "NextStepDate", "type": "Text" },
+        { "name": "LoggedBy", "type": "Text" }
+      ]
+    }
+  ]
+}
