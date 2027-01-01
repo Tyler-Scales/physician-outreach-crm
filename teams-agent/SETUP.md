@@ -19,7 +19,10 @@ the **Outreach Activities** list after the liaison confirms. The app reads the s
 ## 1. Create the agent
 
 1. In Copilot Studio, create an agent named **Physician Outreach**.
-2. Paste `instructions.txt` into **Instructions**.
+2. Paste `instructions.txt` into **Instructions**. Then replace the text in square brackets: delete
+   it, type `/Power` in its place, choose **Power Fx** and paste the formula from
+   `today-eastern.fx.txt`. Without it the agent uses UTC, so entries logged in the evening get the
+   next day's date. The formula is for US Eastern time: change it if needed.
 3. Turn off web search and general knowledge. Add no knowledge sources.
 4. Set authentication to **Authenticate with Microsoft**.
 
