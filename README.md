@@ -6,9 +6,14 @@ physicians to see this week, using monthly referral counts and the outreach your
 It runs inside your own Microsoft 365 tenant on Copilot Managed Runtime and keeps its data
 in three SharePoint lists. There is no server to run and no vendor holding your data.
 
-**Status: first test build.** The app, its rules and its SharePoint adapter are tested
-against stand-ins. It has not yet been installed on a live tenant. `docs/TEST-PLAN.md`
-describes the two-tenant test that will confirm it, and lists what is still unverified.
+**Status: early test build.** As of January 2027 the app is deployed in one Microsoft 365
+tenant and has been used there by one person, with made-up data. Importing pasted referral
+counts, the weekly ranking and the visit export worked on the live app. Logging a visit
+worked in a local run against the live lists.
+
+Not tested yet: a second user, a phone, uploading a file with the Choose File button,
+importing the same month twice, and logging a visit from the deployed app. The timed install
+in a second tenant, described in `docs/TEST-PLAN.md`, has not been done.
 
 ## What it does
 

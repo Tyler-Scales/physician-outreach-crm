@@ -6,8 +6,11 @@ the **Outreach Activities** list after the liaison confirms. The app reads the s
 
     Teams chat -> Copilot Studio agent -> 3 flows -> SharePoint lists <- Physician Outreach app
 
-> **Not yet run in a tenant.** Follows Microsoft's documentation as of December 2026. Menu names
-> may differ. Install it in the same tenant as the lists: for a hospital, the hospital's own.
+> **Run in one tenant so far**, by one person with made-up data, as of January 2027. Finding
+> physicians, showing recent outreach and saving visits worked in Teams. The instructions were
+> revised after the last saved visit, and the revised version has only been tested up to the
+> confirmation step. Not tested yet: a second person, someone without edit access, and Teams on a
+> phone. Menu names may differ. Install it in the same tenant as the lists: for a hospital, the hospital's own.
 
 ## Before you start
 
