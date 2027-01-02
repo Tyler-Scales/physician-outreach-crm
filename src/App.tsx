@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { createStore, type AppData, type Store } from './data/store';
 import { todayIso } from './domain/dates';
+import { outreachCsv } from './domain/exportCsv';
 import { anchorMonth, buildPriorities } from './domain/scoring';
 import type { Outreach, Physician, ReferralMonth } from './domain/types';
+import { downloadCsv } from './ui/download';
 import { ImportView } from './ui/ImportView';
 import { PhysicianDetail } from './ui/PhysicianDetail';
 import { PhysiciansView } from './ui/PhysiciansView';
@@ -77,6 +79,14 @@ export function App() {
     return outcome;
   }
 
+  /** Reads the lists again first, so entries logged in Teams since the app opened are included. */
+  async function exportVisits(): Promise<number> {
+    const fresh = await store.load();
+    setData(fresh);
+    if (fresh.outreach.length) downloadCsv(`physician-visits-${todayIso()}.csv`, outreachCsv(fresh.outreach, fresh.physicians));
+    return fresh.outreach.length;
+  }
+
   return (
     <div className="shell">
       <header className="topbar">
@@ -127,6 +137,7 @@ export function App() {
                 selectedKey={selectedKey}
                 onSelect={setSelectedKey}
                 onSave={savePhysician}
+                onExport={exportVisits}
               />
             )}
             {tab === 'import' && <ImportView physicians={data.physicians} onImport={importReferrals} onDone={() => setTab('week')} />}

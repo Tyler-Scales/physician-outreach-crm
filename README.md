@@ -17,6 +17,7 @@ describes the two-tenant test that will confirm it, and lists what is still unve
 - **Physicians.** A searchable directory with 12-month referral totals and last contact.
 - **Physician detail.** Twelve months of referrals, outreach history, and a form to log a
   visit, call, email, lunch or event with a next step.
+- **Export visits.** On the Physicians page, download every logged visit, call, email, lunch and event as a CSV file.
 - **Import referrals.** Paste or upload a CSV of referral counts by physician and month.
 
 ## No patient information

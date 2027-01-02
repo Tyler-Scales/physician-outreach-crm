@@ -10,13 +10,17 @@ interface Props {
   selectedKey: string | null;
   onSelect: (key: string) => void;
   onSave: (physician: Physician, isNew: boolean) => Promise<void>;
+  /** Downloads every logged visit and resolves to how many there were. */
+  onExport: () => Promise<number>;
 }
 
 const BLANK: Physician = { key: '', name: '', npi: '', specialty: '', practice: '', city: '', phone: '', email: '', status: 'Active', owner: '' };
 
-export function PhysiciansView({ physicians, items, selectedKey, onSelect, onSave }: Props) {
+export function PhysiciansView({ physicians, items, selectedKey, onSelect, onSave, onExport }: Props) {
   const [query, setQuery] = useState('');
   const [adding, setAdding] = useState(false);
+  const [exporting, setExporting] = useState(false);
+  const [exportNote, setExportNote] = useState<{ text: string; failed: boolean } | null>(null);
   const byKey = useMemo(() => new Map(items.map((i) => [i.physician.key, i])), [items]);
 
   const rows = useMemo(() => {
@@ -34,16 +38,47 @@ export function PhysiciansView({ physicians, items, selectedKey, onSelect, onSav
     setAdding(false);
   }
 
+  async function exportVisits() {
+    setExporting(true);
+    setExportNote(null);
+    try {
+      const count = await onExport();
+      const text = count ? `Exported ${count} ${count === 1 ? 'entry' : 'entries'}. Check your downloads folder.` : 'No visits have been logged yet.';
+      setExportNote({ text, failed: false });
+    } catch (e) {
+      setExportNote({ text: e instanceof Error ? e.message : 'Could not export the visits.', failed: true });
+    } finally {
+      setExporting(false);
+    }
+  }
+
   return (
     <>
       <div className="view-head view-head-row">
         <h1>Physicians</h1>
-        {!adding && (
-          <button type="button" className="btn btn-primary" onClick={() => setAdding(true)}>
-            Add physician
+        <div className="head-actions">
+          <button
+            type="button"
+            className="btn btn-quiet"
+            title="Download every visit, call, email, lunch and event for all physicians"
+            disabled={exporting}
+            onClick={() => void exportVisits()}
+          >
+            {exporting ? 'Exporting…' : 'Export visits'}
           </button>
-        )}
+          {!adding && (
+            <button type="button" className="btn btn-primary" onClick={() => setAdding(true)}>
+              Add physician
+            </button>
+          )}
+        </div>
       </div>
+
+      {exportNote && (
+        <p className={exportNote.failed ? 'export-note is-failed' : 'export-note'} role={exportNote.failed ? 'alert' : 'status'}>
+          {exportNote.text}
+        </p>
+      )}
 
       {adding && (
         <div className="panel">

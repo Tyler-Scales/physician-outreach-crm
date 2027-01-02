@@ -170,6 +170,22 @@ textarea {
   gap: 12px;
 }
 
+.head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.export-note {
+  margin-bottom: 12px;
+  color: var(--up);
+}
+
+.export-note.is-failed {
+  color: var(--down);
+}
+
 .view-sub {
   color: var(--muted);
   margin-top: 4px;
